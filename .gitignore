@@ -44,6 +44,7 @@ next-env.d.ts
 scripts/figma-tokens.report.json
 
 #backend sensitive parts
+__pycache__/
 backend/.venv/
 backend/.env
 backend/uploads/

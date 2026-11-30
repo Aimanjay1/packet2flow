@@ -20,11 +20,17 @@ BASE_DIR = Path(__file__).parent
 UPLOADS = BASE_DIR / "uploads"
 ALLOWED = {".pcap", ".cap", ".pcapng"}
 
+ALLOWED_ORIGINS = [
+    origin.strip().rstrip("/")
+    for origin in os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+    if origin.strip()
+]
+
 app = FastAPI(title="Packet2Flow API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
-    allow_methods=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
@@ -93,6 +99,7 @@ async def run_scan(job_id: str):
         else None
     )
     job["status"] = "done"
+    shutil.rmtree(UPLOADS / job_id, ignore_errors=True)
 
 
 @app.get("/analyses/{job_id}")

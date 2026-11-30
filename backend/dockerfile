@@ -1,0 +1,21 @@
+# Same Python version you use on Windows (3.14), slim = small Linux image.
+FROM python:3.14-slim
+
+# Don't write .pyc files; print logs straight away so Render shows them live.
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Install Python packages first. Docker caches this layer,
+# so later builds are faster when only your code changed.
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the backend code (see .dockerignore for what's left out).
+COPY . .
+
+# Render tells the app which port to use through $PORT.
+# One process only: analysis jobs live in memory (the `jobs` dict),
+# so a second worker would not see the first worker's jobs.
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]
