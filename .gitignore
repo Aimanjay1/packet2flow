@@ -48,3 +48,4 @@ __pycache__/
 backend/.venv/
 backend/.env
 backend/uploads/
+backend/outputs/

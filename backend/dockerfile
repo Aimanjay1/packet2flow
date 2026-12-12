@@ -1,30 +1,43 @@
-# Same Python version you use on Windows (3.14), slim = small Linux image.
+# ---------- Stage 1: build CICFlowMeter ----------
+# CICFlowMeter needs Java 8 to build (its Gradle 4.2 doesn't run on newer Java).
+FROM maven:3.9-eclipse-temurin-8 AS cicflowmeter
+WORKDIR /src
+RUN git clone --depth 1 https://github.com/ahlashkari/CICFlowMeter.git .
+# Put the jnetpcap library where Gradle looks for it (the repo's README step).
+RUN mvn -q install:install-file \
+      -Dfile=jnetpcap/linux/jnetpcap-1.4.r1425/jnetpcap.jar \
+      -DgroupId=org.jnetpcap -DartifactId=jnetpcap -Dversion=1.4.1 -Dpackaging=jar
+# installDist builds the same thing as the release zip, already unzipped,
+# into build/install/CICFlowMeter (bin/cfm + lib/ + lib/native/libjnetpcap.so).
+RUN sh gradlew --no-daemon -q installDist
+
+# ---------- Stage 2: the app Render runs ----------
 FROM python:3.14-slim
 
-# Don't write .pyc files; print logs straight away so Render shows them live.
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
+# libpcap reads the capture files. jnetpcap looks for "libpcap.so" without a
+# version number, which comes with the -dev package.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libpcap-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+# A small Java 8 runtime (no compiler) to run CICFlowMeter.
+COPY --from=eclipse-temurin:8-jre /opt/java/openjdk /opt/java/openjdk
+ENV JAVA_HOME=/opt/java/openjdk \
+    PATH="/opt/java/openjdk/bin:${PATH}"
+
+# The CICFlowMeter we built in stage 1.
+COPY --from=cicflowmeter /src/build/install/CICFlowMeter /opt/cicflowmeter
+ENV CICFLOWMETER_HOME=/opt/cicflowmeter
+
 WORKDIR /app
 
-# Install Python packages first. Docker caches this layer,
-# so later builds are faster when only your code changed.
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the backend code (see .dockerignore for what's left out).
 COPY . .
 
-# Render tells the app which port to use through $PORT.
-# One process only: analysis jobs live in memory (the `jobs` dict),
-# so a second worker would not see the first worker's jobs.
+# One process only: analysis jobs live in memory (the `jobs` dict).
 CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]
-# Java runtime + libpcap for CICFlowMeter
-RUN apt-get update \
- && apt-get install -y --no-install-recommends openjdk-17-jre-headless libpcap0.8 \
- && rm -rf /var/lib/apt/lists/*
-
-# ...same Python steps as before...
-
-# Copy the CICFlowMeter build (jar + its lib/ folder with libjnetpcap.so) into the image
-COPY cicflowmeter/ /opt/cicflowmeter/

@@ -96,9 +96,14 @@ function DropCard({
       <div className="mb-6 flex size-20 items-center justify-center rounded-full bg-surface shadow-neu">
         {icon}
       </div>
-      <h3 className="mb-2 text-center text-xl leading-7 font-semibold text-ink-strong">{title}</h3>
+      <h3 className="mb-2 text-center text-xl leading-7 font-semibold text-ink-strong">
+        {title}
+      </h3>
       {/* Once something is picked (or rejected), the hint line shows that instead. */}
-      <p className="mb-6 text-center text-sm leading-5 text-ink" aria-live="polite">
+      <p
+        className="mb-6 text-center text-sm leading-5 text-ink"
+        aria-live="polite"
+      >
         {status ?? (
           <>
             Supports .pcap, .cap, and .pcapng up to{" "}
@@ -122,7 +127,10 @@ export default function UploadPanel() {
   const fileInput = useRef<HTMLInputElement>(null);
   const folderInput = useRef<HTMLInputElement>(null);
   const [selection, setSelection] = useState<Selection | null>(null);
-  const [error, setError] = useState<{ kind: Selection["kind"]; message: string } | null>(null);
+  const [error, setError] = useState<{
+    kind: Selection["kind"];
+    message: string;
+  } | null>(null);
   const analysis = useAnalysis();
 
   function select(kind: Selection["kind"], incoming: File[]) {
@@ -134,9 +142,15 @@ export default function UploadPanel() {
     if (files.length === 0) {
       setError({ kind, message: "No .pcap, .cap or .pcapng files found." });
     } else if (kind === "file" && files.length > 1) {
-      setError({ kind, message: "Drop one capture file, or use the folder option." });
+      setError({
+        kind,
+        message: "Drop one capture file, or use the folder option.",
+      });
     } else if (total > limit) {
-      setError({ kind, message: `Too large (${formatSize(total)}). Limit is ${formatSize(limit)}.` });
+      setError({
+        kind,
+        message: `Too large (${formatSize(total)}). Limit is ${formatSize(limit)}.`,
+      });
     } else {
       setError(null);
       setSelection({ kind, files });
@@ -146,11 +160,14 @@ export default function UploadPanel() {
   }
 
   function statusFor(kind: Selection["kind"]) {
-    if (error?.kind === kind) return <span className="text-danger">{error.message}</span>;
+    if (error?.kind === kind)
+      return <span className="text-danger">{error.message}</span>;
     if (selection?.kind !== kind) return null;
     const total = selection.files.reduce((sum, f) => sum + f.size, 0);
     const label =
-      kind === "file" ? selection.files[0].name : `${selection.files.length} capture files`;
+      kind === "file"
+        ? selection.files[0].name
+        : `${selection.files.length} capture files`;
     return (
       <span className="font-semibold text-ink-strong">
         {label} · {formatSize(total)}
@@ -164,8 +181,12 @@ export default function UploadPanel() {
         <DropCard
           title="Drag & Drop PCAP File"
           limit="500MB"
-          icon={<Image src="/icons/file-upload.svg" alt="" width={24} height={30} />}
-          buttonIcon={<Image src="/icons/folder.svg" alt="" width={24} height={24} />}
+          icon={
+            <Image src="/icons/file-upload.svg" alt="" width={24} height={30} />
+          }
+          buttonIcon={
+            <Image src="/icons/folder.svg" alt="" width={24} height={24} />
+          }
           buttonLabel="Browse Files"
           buttonClassName="px-2.5"
           status={statusFor("file")}
@@ -176,7 +197,9 @@ export default function UploadPanel() {
           title="Drag & Drop PCAP Folder"
           limit="2GB"
           icon={<Image src="/icons/folder.svg" alt="" width={24} height={24} />}
-          buttonIcon={<Image src="/icons/folder-open.svg" alt="" width={22} height={16} />}
+          buttonIcon={
+            <Image src="/icons/folder-open.svg" alt="" width={22} height={16} />
+          }
           buttonLabel="Browse Folder"
           buttonClassName="px-6"
           status={statusFor("folder")}
@@ -231,7 +254,13 @@ export default function UploadPanel() {
           {analysis.error}
         </p>
       )}
-      {analysis.job && <AnalysisResults job={analysis.job} />}
+      {analysis.job && (
+        <AnalysisResults
+          job={analysis.job}
+          converting={analysis.converting}
+          onConvert={analysis.convert}
+        />
+      )}
     </section>
   );
 }
