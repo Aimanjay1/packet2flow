@@ -19,3 +19,12 @@ COPY . .
 # One process only: analysis jobs live in memory (the `jobs` dict),
 # so a second worker would not see the first worker's jobs.
 CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+# Java runtime + libpcap for CICFlowMeter
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends openjdk-17-jre-headless libpcap0.8 \
+ && rm -rf /var/lib/apt/lists/*
+
+# ...same Python steps as before...
+
+# Copy the CICFlowMeter build (jar + its lib/ folder with libjnetpcap.so) into the image
+COPY cicflowmeter/ /opt/cicflowmeter/

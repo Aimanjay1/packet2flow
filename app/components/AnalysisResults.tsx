@@ -42,7 +42,7 @@ function FileStatus({ file }: { file: FileResult }) {
           rel="noreferrer"
           className="font-semibold text-brand underline"
         >
-          Report
+          View Report
         </a>
       )}
     </span>

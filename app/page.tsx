@@ -15,10 +15,10 @@ export default function Home() {
         <div className="max-w-124 min-w-0 flex-1 px-6">
           <label className="flex items-center rounded-full bg-surface px-4 py-2 shadow-neu-inset focus-within:ring-2 focus-within:ring-brand/40">
             <Search size={18} className="shrink-0" aria-hidden="true" />
-            <span className="sr-only">Search captures</span>
+            <span className="sr-only">Search hash values</span>
             <input
               type="search"
-              placeholder="Search captures..."
+              placeholder="Search hash values..."
               className="min-w-0 flex-1 bg-transparent py-px text-sm text-ink outline-none placeholder:text-ink-muted/70"
             />
           </label>
