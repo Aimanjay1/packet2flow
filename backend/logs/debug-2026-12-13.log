@@ -1,0 +1,3 @@
+2026-12-13 16:36:00 INFO  cic.cs.unb.ca.ifm.Cmd    You select: C:\Users\aiman\develop\packet2flow\backend\outputs\cd9af794d09b4f66b66920f72da696fc\_input
+2026-12-13 16:36:00 INFO  cic.cs.unb.ca.ifm.Cmd    Out folder: C:\Users\aiman\develop\packet2flow\backend\outputs\cd9af794d09b4f66b66920f72da696fc
+2026-12-13 16:36:01 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Read All packets on C:\Users\aiman\develop\packet2flow\backend\outputs\cd9af794d09b4f66b66920f72da696fc\_input\000_tfp_capture.pcap

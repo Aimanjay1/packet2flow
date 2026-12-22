@@ -56,6 +56,11 @@
   /* ===== Borders & dividers ===== */
   --color-border: #dcdee4;
 
+  /* ===== Charts (used by app/components/FlowCharts.tsx) ===== */
+  --color-chart-bar: var(--color-brand);
+  --color-chart-grid: var(--color-border);
+  --color-chart-text: var(--color-ink-muted);
+
   /* ===== Neumorphic shadows ===== */
   --shadow-neu: -6px -6px 12px rgba(255, 255, 255, 0.6), 6px 6px 12px rgba(0, 0, 0, 0.08);
   --shadow-neu-inset:

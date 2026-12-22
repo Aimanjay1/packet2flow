@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type DragEvent } from "react";
-import { useAnalysis } from "../lib/useAnalysis";
+import { useAnalysis } from "../_lib/useAnalysis";
 import AnalysisResults from "./AnalysisResults";
 
 const ACCEPTED_EXTENSIONS = [".pcap", ".cap", ".pcapng"];

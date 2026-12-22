@@ -51,6 +51,15 @@ export function csvUrl(jobId: string, name: string) {
   return `${API_URL}/analyses/${jobId}/csv/${encodeURIComponent(name)}`;
 }
 
+export async function fetchJob(jobId: string) {
+  const res = await fetch(`${API_URL}/analyses/${jobId}`);
+  if (res.status === 404) {
+    throw new Error("This analysis is no longer on the server. Please upload the file again.");
+  }
+  if (!res.ok) throw new Error(`Could not read the analysis (${res.status})`);
+  return (await res.json()) as AnalysisJob;
+}
+
 // Wait `ms` milliseconds, but stop early if the analysis is cancelled.
 function wait(ms: number, signal: AbortSignal) {
   return new Promise<void>((resolve, reject) => {

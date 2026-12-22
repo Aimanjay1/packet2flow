@@ -1,4 +1,5 @@
-import { csvUrl, type AnalysisJob, type FileResult, type Flag } from "../lib/useAnalysis";
+import Link from "next/link";
+import { csvUrl, type AnalysisJob, type FileResult, type Flag } from "../_lib/useAnalysis";
 
 // One colour per flag, using the colours already defined in globals.css.
 const FLAG_STYLES: Record<Flag, string> = {
@@ -92,23 +93,35 @@ function FlowSection({
 
   const summary = conversion.summary;
   return (
-    <div className="flex flex-col gap-3 text-sm leading-5">
+    <div className="flex flex-wrap items-center justify-between gap-4 text-sm leading-5">
+      <div className="flex min-w-0 flex-col gap-3">
+        {summary && (
+          <p className="text-ink-strong">
+            <span className="font-semibold">{summary.flows.toLocaleString()} flows</span>
+            {" · "}
+            {summary.protocols.map((p) => `${p.name} ${p.flows}`).join(" · ")}
+          </p>
+        )}
+        <ul className="flex flex-wrap gap-3">
+          {conversion.csv_files?.map((name) => (
+            <li key={name}>
+              <a href={csvUrl(job.id, name)} className="font-semibold text-brand underline">
+                Download {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {/* Opens the charts in a new tab, so these results stay on this page */}
       {summary && (
-        <p className="text-ink-strong">
-          <span className="font-semibold">{summary.flows.toLocaleString()} flows</span>
-          {" · "}
-          {summary.protocols.map((p) => `${p.name} ${p.flows}`).join(" · ")}
-        </p>
+        <Link
+          href={`/flows/${job.id}`}
+          target="_blank"
+          className="flex h-12 shrink-0 items-center rounded-3xl bg-brand px-8 py-3 text-base leading-6 font-semibold text-white shadow-neu transition-colors hover:bg-brand-hover"
+        >
+          View charts
+        </Link>
       )}
-      <ul className="flex flex-wrap gap-3">
-        {conversion.csv_files?.map((name) => (
-          <li key={name}>
-            <a href={csvUrl(job.id, name)} className="font-semibold text-brand underline">
-              Download {name}
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
