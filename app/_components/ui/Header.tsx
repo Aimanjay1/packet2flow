@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Search, LogOut, Settings, User, Bell, LogIn } from "lucide-react";
+import { Search, Bell } from "lucide-react";
+import UserMenu from "./UserMenu";
 export default function Header() {
     return (
       <header className="sticky top-0 z-10 flex items-center justify-between gap-4 rounded-b-3xl bg-surface px-6 py-4 shadow-neu">
@@ -9,7 +10,7 @@ export default function Header() {
         >
           Packet2Flow
         </Link>
-
+ 
         {/* Search */}
         <div className="max-w-124 min-w-0 flex-1 px-6">
           <label className="flex items-center rounded-full bg-surface px-4 py-2 shadow-neu-inset focus-within:ring-2 focus-within:ring-brand/40">
@@ -22,32 +23,12 @@ export default function Header() {
             />
           </label>
         </div>
-
-        {/* Log In */}
-        <Link
-          href="/login"
-          className="flex w-46.5 shrink-0 items-center justify-center gap-2 rounded-2xl bg-surface px-6 py-4 text-base leading-6 font-semibold text-brand shadow-neu transition-shadow active:shadow-neu-inset"
-        >
-          Log In
-          <LogIn size={20} aria-hidden="true" />
-        </Link>
-
-        {/* Actions */}
+ 
+        {/* Log In, or Settings + Profile + Log Out when signed in */}
+        <UserMenu />
+ 
+        {/* Notifications */}
         <div className="flex shrink-0 items-center gap-4">
-          <Link
-            href="#"
-            aria-label="Settings"
-            className="flex items-center justify-center rounded-full bg-surface p-2 shadow-neu active:shadow-neu-inset"
-          >
-            <Settings size={20} aria-hidden="true" />
-          </Link>
-          <Link
-            href="#"
-            aria-label="Profile"
-            className="flex items-center justify-center rounded-full bg-surface p-2 shadow-neu active:shadow-neu-inset"
-          >
-            <User size={20} aria-hidden="true" />
-          </Link>
           <button
             type="button"
             aria-label="Notifications (unread)"
