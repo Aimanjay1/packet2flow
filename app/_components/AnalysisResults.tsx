@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { csvUrl, type AnalysisJob, type FileResult, type Flag } from "../_lib/useAnalysis";
-
+ 
 // One colour per flag, using the colours already defined in globals.css.
 const FLAG_STYLES: Record<Flag, string> = {
   clean: "bg-success/15 text-success-strong",
   suspicious: "bg-warning/25 text-ink-strong",
   malicious: "bg-danger-soft text-danger-strong",
 };
-
-function FlagBadge({ flag }: { flag: Flag }) {
+ 
+export function FlagBadge({ flag }: { flag: Flag }) {
   return (
     <span
       className={`rounded-full px-3 py-1 text-xs leading-4 font-semibold uppercase ${FLAG_STYLES[flag]}`}
@@ -17,7 +17,7 @@ function FlagBadge({ flag }: { flag: Flag }) {
     </span>
   );
 }
-
+ 
 // The right-hand side of one row: the flag when finished, otherwise the progress.
 function FileStatus({ file }: { file: FileResult }) {
   if (file.status === "error") {
@@ -49,7 +49,7 @@ function FileStatus({ file }: { file: FileResult }) {
     </span>
   );
 }
-
+ 
 // Shown under the VirusTotal results: the Convert button, then CICFlowMeter's output.
 function FlowSection({
   job,
@@ -61,7 +61,7 @@ function FlowSection({
   onConvert: () => void;
 }) {
   const conversion = job.conversion;
-
+ 
   // Not converted yet (or it failed): show the button, plus the reason if it failed.
   if (!conversion || conversion.status === "error") {
     return (
@@ -82,7 +82,7 @@ function FlowSection({
       </div>
     );
   }
-
+ 
   if (conversion.status === "running") {
     return (
       <p className="text-right text-sm leading-5 text-ink-muted">
@@ -90,7 +90,7 @@ function FlowSection({
       </p>
     );
   }
-
+ 
   const summary = conversion.summary;
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 text-sm leading-5">
@@ -125,16 +125,16 @@ function FlowSection({
     </div>
   );
 }
-
+ 
 type Props = {
   job: AnalysisJob;
   converting: boolean;
   onConvert: () => void;
 };
-
+ 
 export default function AnalysisResults({ job, converting, onConvert }: Props) {
   const finished = job.files.filter((f) => f.status === "done" || f.status === "error").length;
-
+ 
   return (
     <div className="mt-6 rounded-3xl bg-surface p-6 shadow-neu" aria-live="polite">
       <div className="mb-4 flex items-center justify-between gap-4">
@@ -154,7 +154,7 @@ export default function AnalysisResults({ job, converting, onConvert }: Props) {
           </li>
         ))}
       </ul>
-
+ 
       {/* Step 2: CICFlowMeter, only once every file has been scanned */}
       {job.status === "done" && (
         <div className="mt-6 border-t border-border pt-6">
@@ -165,3 +165,4 @@ export default function AnalysisResults({ job, converting, onConvert }: Props) {
     </div>
   );
 }
+ 

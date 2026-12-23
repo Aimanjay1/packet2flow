@@ -1,15 +1,28 @@
 "use client";
-
+ 
 import { useEffect, useRef, useState } from "react";
-
+ 
 // Where the Python backend runs. Set NEXT_PUBLIC_API_URL in .env.local to change it.
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 // How often to ask the backend "is it finished yet?", in milliseconds.
 const POLL_MS = 3000;
-
+ 
 // The shapes of the JSON that GET /analyses/{job_id} sends back.
 export type Flag = "clean" | "suspicious" | "malicious";
-
+ 
+// One IDS (Suricata/Snort) alert from VirusTotal, with the IPs and ports it was about.
+// The IPs and ports can be missing when VirusTotal didn't say.
+export type IdsMatch = {
+  flag: "malicious" | "suspicious";
+  rule: string;
+  category: string;
+  src_ip?: string | null;
+  src_port?: number | null;
+  dest_ip?: string | null;
+  dest_port?: number | null;
+  protocol?: string | null;
+};
+ 
 export type FileResult = {
   name: string;
   status: "queued" | "scanning" | "done" | "error";
@@ -18,9 +31,16 @@ export type FileResult = {
   suspicious?: number;
   source?: "cached" | "uploaded";
   permalink?: string;
+  ids_alerts?: { high?: number; medium?: number; low?: number; info?: number };
+  ids_matches?: IdsMatch[]; // missing for scans made before the backend sent it
+  // Alerts per type, split by severity, e.g. { category: "A Network Trojan was detected", high: 3, ... }
+  ids_categories?: { category: string; high: number; medium: number; low: number; info: number }[];
+  engines?: number; // how many antivirus engines gave an answer
+  threat_label?: string | null; // e.g. "trojan.agenttesla/msil"
+  threat_categories?: { name: string; engines: number }[]; // e.g. [{ name: "trojan", engines: 30 }]
   error?: string;
 };
-
+ 
 // The small numbers the backend works out from CICFlowMeter's CSVs.
 export type FlowSummary = {
   flows: number;
@@ -30,14 +50,14 @@ export type FlowSummary = {
   top_talkers: { ip: string; bytes: number }[];
   flows_over_time: { minute: string; flows: number }[];
 };
-
+ 
 export type Conversion = {
   status: "running" | "done" | "error";
   csv_files?: string[];
   summary?: FlowSummary;
   error?: string;
 };
-
+ 
 export type AnalysisJob = {
   id: string;
   status: "running" | "done";
@@ -45,12 +65,12 @@ export type AnalysisJob = {
   files: FileResult[];
   conversion?: Conversion; // only there after "Convert to CSV" was pressed
 };
-
+ 
 // The address of one CSV file, for a download link.
 export function csvUrl(jobId: string, name: string) {
   return `${API_URL}/analyses/${jobId}/csv/${encodeURIComponent(name)}`;
 }
-
+ 
 export async function fetchJob(jobId: string) {
   const res = await fetch(`${API_URL}/analyses/${jobId}`);
   if (res.status === 404) {
@@ -59,7 +79,7 @@ export async function fetchJob(jobId: string) {
   if (!res.ok) throw new Error(`Could not read the analysis (${res.status})`);
   return (await res.json()) as AnalysisJob;
 }
-
+ 
 // Wait `ms` milliseconds, but stop early if the analysis is cancelled.
 function wait(ms: number, signal: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
@@ -74,20 +94,20 @@ function wait(ms: number, signal: AbortSignal) {
     );
   });
 }
-
+ 
 // FastAPI puts its error text in a "detail" field. Use it if it's there.
 async function readError(res: Response, fallback: string) {
   const body = await res.json().catch(() => null);
   return typeof body?.detail === "string" ? body.detail : `${fallback} (${res.status})`;
 }
-
+ 
 // Turn any error into a sentence for the screen.
 function describe(err: unknown) {
   // fetch throws a TypeError when it can't reach the server at all.
   if (err instanceof TypeError) return `Can't reach the backend at ${API_URL}. Is uvicorn running?`;
   return err instanceof Error ? err.message : "Something went wrong.";
 }
-
+ 
 /**
  * Everything the page needs to run an analysis:
  * - start(files): upload the files, then keep checking until the VirusTotal scan is done
@@ -102,10 +122,10 @@ export function useAnalysis() {
   const [error, setError] = useState<string | null>(null);
   // Lets us cancel the current upload or polling loop.
   const cancel = useRef<AbortController | null>(null);
-
+ 
   // If the user leaves the page, stop polling.
   useEffect(() => () => cancel.current?.abort(), []);
-
+ 
   // Ask the backend about the job every few seconds until `finished(job)` is true.
   async function pollUntil(
     jobId: string,
@@ -121,7 +141,7 @@ export function useAnalysis() {
       await wait(POLL_MS, signal);
     }
   }
-
+ 
   // Cancel whatever is running and get a fresh cancel button for the new work.
   function newSignal() {
     cancel.current?.abort();
@@ -129,14 +149,14 @@ export function useAnalysis() {
     cancel.current = controller;
     return controller.signal;
   }
-
+ 
   async function start(files: File[]) {
     const signal = newSignal(); // stop any older analysis first
-
+ 
     setBusy(true);
     setError(null);
     setJob(null);
-
+ 
     try {
       // 1. Send the files. FormData is how browsers send files in a request.
       const body = new FormData();
@@ -145,7 +165,7 @@ export function useAnalysis() {
       const res = await fetch(`${API_URL}/analyses`, { method: "POST", body, signal });
       if (!res.ok) throw new Error(await readError(res, "Upload failed"));
       const { job_id } = (await res.json()) as { job_id: string };
-
+ 
       // 2. Ask for the result every few seconds until the scan is done.
       await pollUntil(job_id, signal, (data) => data.status === "done");
     } catch (err) {
@@ -155,18 +175,18 @@ export function useAnalysis() {
       if (!signal.aborted) setBusy(false);
     }
   }
-
+ 
   async function convert() {
     if (!job) return;
     const signal = newSignal();
     setConverting(true);
     setError(null);
-
+ 
     try {
       // 1. Ask the backend to start CICFlowMeter on the files it already has.
       const res = await fetch(`${API_URL}/analyses/${job.id}/convert`, { method: "POST", signal });
       if (!res.ok) throw new Error(await readError(res, "Could not start the conversion"));
-
+ 
       // 2. Keep checking until the conversion is no longer "running".
       await pollUntil(job.id, signal, (data) => data.conversion?.status !== "running");
     } catch (err) {
@@ -176,7 +196,7 @@ export function useAnalysis() {
       if (!signal.aborted) setConverting(false);
     }
   }
-
+ 
   function reset() {
     cancel.current?.abort();
     setJob(null);
@@ -184,6 +204,6 @@ export function useAnalysis() {
     setBusy(false);
     setConverting(false);
   }
-
+ 
   return { job, busy, converting, error, start, convert, reset };
 }
