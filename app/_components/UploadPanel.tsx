@@ -231,13 +231,25 @@ export default function UploadPanel() {
       />
 
       {/* Actions */}
-      <div className="flex justify-end">
-        <Link
-          href="#"
-          className="flex h-12 items-center rounded-3xl bg-brand px-8 py-3 text-base leading-6 font-semibold text-white shadow-neu transition-colors hover:bg-brand-hover"
-        >
-          Overview
-        </Link>
+      <div className="flex justify-end gap-4">
+        {analysis.job?.status === "done" ? (
+          <Link
+            href={`/flows/${analysis.job.id}`}
+            target="_self"
+            className="flex h-12 items-center rounded-3xl bg-brand px-8 py-3 text-base leading-6 font-semibold text-white shadow-neu transition-colors hover:bg-brand-hover"
+          >
+            Overview
+          </Link>
+        ) : (
+          <button
+            type="button"
+            disabled
+            title="Run an analysis first"
+            className="flex h-12 cursor-not-allowed items-center rounded-3xl bg-brand px-8 py-3 text-base leading-6 font-semibold text-white opacity-50 shadow-neu"
+          >
+            Overview
+          </button>
+        )}
         <button
           type="button"
           disabled={!selection || analysis.busy}

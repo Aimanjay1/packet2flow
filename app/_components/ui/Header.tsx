@@ -28,7 +28,7 @@ export default function Header() {
         <UserMenu />
  
         {/* Notifications */}
-        <div className="flex shrink-0 items-center gap-4">
+        {/* <div className="flex shrink-0 items-center gap-4">
           <button
             type="button"
             aria-label="Notifications (unread)"
@@ -37,7 +37,7 @@ export default function Header() {
             <Bell size={20} aria-hidden="true" />
             <span className="absolute top-2 right-2 size-2.5 rounded-full bg-danger ring-2 ring-surface" />
           </button>
-        </div>
+        </div> */}
       </header>
     );
 }

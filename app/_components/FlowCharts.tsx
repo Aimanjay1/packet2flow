@@ -9,9 +9,9 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
- 
+
 import type { FlowSummary, IdsMatch } from "../_lib/useAnalysis";
- 
+
 const BAR = "var(--color-chart-bar)";
 const GRID = "var(--color-chart-grid)";
 const TEXT = "var(--color-chart-text)";
@@ -20,9 +20,9 @@ const FLAG_COLOURS = {
   malicious: "var(--color-chart-malicious)",
   suspicious: "var(--color-chart-suspicious)",
 };
- 
+
 type AlertFlag = IdsMatch["flag"]; // "malicious" or "suspicious"
- 
+
 // Build a lookup table: name -> worst flag. For example "10.0.0.5" -> "malicious".
 // If the same IP is in a malicious and a suspicious alert, malicious wins.
 function worstFlags(pairs: [string | null | undefined, AlertFlag][]) {
@@ -34,7 +34,7 @@ function worstFlags(pairs: [string | null | undefined, AlertFlag][]) {
   return flags;
 }
 const TICK = { fill: TEXT, fontSize: 12, fontWeight: 500 };
- 
+
 function formatBytes(bytes: number): string {
   const k = 1024;
   const sizes = ["Bytes", "KB", "MB", "GB", "TB"];
@@ -47,7 +47,7 @@ function formatBytes(bytes: number): string {
   }
   return `${value.toFixed(2)} ${sizes[i]}`;
 }
- 
+
 function ChartCard({
   title,
   note,
@@ -67,7 +67,7 @@ function ChartCard({
     </section>
   );
 }
- 
+
 function StatTile({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl bg-surface-raised p-4">
@@ -78,7 +78,7 @@ function StatTile({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
- 
+
 function SidewaysBars({
   data,
   labelKey,
@@ -146,7 +146,7 @@ function SidewaysBars({
     </ResponsiveContainer>
   );
 }
- 
+
 export default function FlowCharts({
   summary,
   alerts = [],
@@ -168,7 +168,7 @@ export default function FlowCharts({
       [a.src_port?.toString(), a.flag],
     ]),
   );
- 
+
   const timeline = summary.flows_over_time.map((row) => ({
     ...row,
     time: row.minute.slice(11),
@@ -185,7 +185,7 @@ export default function FlowCharts({
           value={formatBytes(summary.total_bytes)}
         />
       </div>
- 
+
       {/* Colour key, only when at least one bar is marked */}
       {(ipFlags.size > 0 || portFlags.size > 0) && (
         <p className="flex flex-wrap items-center gap-4 text-xs leading-4 text-ink-muted">
@@ -199,7 +199,7 @@ export default function FlowCharts({
           <span>⚠ = IP or port named in a VirusTotal IDS alert</span>
         </p>
       )}
- 
+
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartCard title="Protocols" note="How many flows used each protocol">
           <SidewaysBars
@@ -209,7 +209,7 @@ export default function FlowCharts({
             valueName="Flows"
           />
         </ChartCard>
- 
+
         <ChartCard
           title="Top destination ports"
           note="The ports that received the most flows"
@@ -222,10 +222,10 @@ export default function FlowCharts({
             flags={portFlags}
           />
         </ChartCard>
- 
+
         <ChartCard
           title="Top talkers"
-          note="Source IPs that sent the most data"
+          note="Source IPs whose flows carried the most data"
         >
           <SidewaysBars
             data={summary.top_talkers}
@@ -236,7 +236,7 @@ export default function FlowCharts({
             flags={ipFlags}
           />
         </ChartCard>
- 
+
         <ChartCard
           title="Flows over time"
           note="New flows started in each minute"
@@ -283,4 +283,3 @@ export default function FlowCharts({
     </div>
   );
 }
- 

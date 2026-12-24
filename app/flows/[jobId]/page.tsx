@@ -12,6 +12,7 @@ import {
   type AnalysisJob,
   type IdsMatch,
 } from "../../_lib/useAnalysis";
+import Header from "../../_components/ui/Header";
  
 // "10.0.0.5:443", or just "10.0.0.5" when there's no port, or "?" when VirusTotal didn't say.
 function endpoint(ip?: string | null, port?: number | null) {
@@ -63,18 +64,7 @@ export default function FlowsPage() {
  
   return (
     <div className="flex flex-1 flex-col bg-surface text-ink">
-      <header className="sticky top-0 z-10 flex items-center justify-between gap-4 rounded-b-3xl bg-surface px-6 py-4 shadow-neu">
-        <Link href="/" className="text-xl leading-7 font-semibold text-brand">
-          Packet2Flow
-        </Link>
-        <Link
-          href="/"
-          className="text-sm leading-5 font-semibold text-brand underline"
-        >
-          New analysis
-        </Link>
-      </header>
- 
+      <Header />
       <main className="mx-auto w-full max-w-5xl px-4 py-10">
         <div className="mb-6 flex flex-col gap-1">
           <div className="flex items-center gap-3">
