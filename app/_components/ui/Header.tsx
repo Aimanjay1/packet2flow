@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Search, Bell } from "lucide-react";
+import { Search } from "lucide-react";
+import NotificationBell from "./NotificationBell";
 import UserMenu from "./UserMenu";
 export default function Header() {
     return (
@@ -28,16 +29,9 @@ export default function Header() {
         <UserMenu />
  
         {/* Notifications */}
-        {/* <div className="flex shrink-0 items-center gap-4">
-          <button
-            type="button"
-            aria-label="Notifications (unread)"
-            className="relative flex cursor-pointer items-center justify-center p-3 shadow-neu active:shadow-neu-inset"
-          >
-            <Bell size={20} aria-hidden="true" />
-            <span className="absolute top-2 right-2 size-2.5 rounded-full bg-danger ring-2 ring-surface" />
-          </button>
-        </div> */}
+        <div className="flex shrink-0 items-center gap-4">
+          <NotificationBell />
+        </div>
       </header>
     );
 }

@@ -1,6 +1,7 @@
 "use client";
  
 import { useEffect, useRef, useState } from "react";
+import { askForPopups, notifyChanges } from "./notifications";
  
 // Where the Python backend runs. Set NEXT_PUBLIC_API_URL in .env.local to change it.
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -26,6 +27,8 @@ export type IdsMatch = {
 export type FileResult = {
   name: string;
   status: "queued" | "scanning" | "done" | "error";
+  size?: number; // in bytes
+  queue_position?: number | null; // 1 = next in line; null when not waiting
   flag?: Flag;
   malicious?: number;
   suspicious?: number;
@@ -52,7 +55,8 @@ export type FlowSummary = {
 };
  
 export type Conversion = {
-  status: "running" | "done" | "error";
+  status: "queued" | "running" | "done" | "error";
+  queue_position?: number; // only while "queued"
   csv_files?: string[];
   summary?: FlowSummary;
   error?: string;
@@ -123,6 +127,9 @@ export function useAnalysis() {
   // Lets us cancel the current upload or polling loop.
   const cancel = useRef<AbortController | null>(null);
  
+  // The last copy of the job we saw, so we can tell what changed (for notifications).
+  const lastSeen = useRef<AnalysisJob | null>(null);
+ 
   // If the user leaves the page, stop polling.
   useEffect(() => () => cancel.current?.abort(), []);
  
@@ -136,6 +143,8 @@ export function useAnalysis() {
       const res = await fetch(`${API_URL}/analyses/${jobId}`, { signal });
       if (!res.ok) throw new Error(await readError(res, "Could not read the analysis"));
       const data = (await res.json()) as AnalysisJob;
+      notifyChanges(lastSeen.current, data);
+      lastSeen.current = data;
       setJob(data);
       if (finished(data)) return;
       await wait(POLL_MS, signal);
@@ -152,6 +161,8 @@ export function useAnalysis() {
  
   async function start(files: File[]) {
     const signal = newSignal(); // stop any older analysis first
+    askForPopups(); // the browser asks "Allow notifications?" the first time
+    lastSeen.current = null;
  
     setBusy(true);
     setError(null);
@@ -187,8 +198,12 @@ export function useAnalysis() {
       const res = await fetch(`${API_URL}/analyses/${job.id}/convert`, { method: "POST", signal });
       if (!res.ok) throw new Error(await readError(res, "Could not start the conversion"));
  
-      // 2. Keep checking until the conversion is no longer "running".
-      await pollUntil(job.id, signal, (data) => data.conversion?.status !== "running");
+      // 2. Keep checking until the conversion is no longer waiting or running.
+      await pollUntil(
+        job.id,
+        signal,
+        (data) => data.conversion?.status !== "queued" && data.conversion?.status !== "running",
+      );
     } catch (err) {
       if (signal.aborted) return;
       setError(describe(err));
@@ -199,6 +214,7 @@ export function useAnalysis() {
  
   function reset() {
     cancel.current?.abort();
+    lastSeen.current = null;
     setJob(null);
     setError(null);
     setBusy(false);
