@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
  
-from pipeline.virustotal import VirusTotalClient
+from pipeline.virustotal import VirusTotalClient, verdict_from
  
 from fastapi.responses import FileResponse
  
@@ -66,7 +66,38 @@ def save_upload(upload: UploadFile, dest: Path):
 def health_check():
     return {"status": "ok"}
  
- 
+# A hash is only hex digits (0-9, a-f): 32 of them for MD5, 40 for SHA-1, 64 for SHA-256.
+HASH_RE = re.compile(r"[0-9a-f]{32}|[0-9a-f]{40}|[0-9a-f]{64}")
+
+
+@app.get("/hashes/{value}")
+async def search_hash(value: str):
+    """Look up a hash on VirusTotal, without uploading anything.
+
+    This only finds files VirusTotal has seen before. It costs one VirusTotal
+    request, and it waits its turn behind any scan that is running (rate limit).
+    """
+    value = value.strip().lower()
+    if not HASH_RE.fullmatch(value):
+        raise HTTPException(400, "That isn't an MD5, SHA-1 or SHA-256 hash.")
+    try:
+        attrs = await vt.lookup(value)
+    except Exception:
+        raise HTTPException(502, "Couldn't reach VirusTotal. Try again in a minute.")
+    if attrs is None:
+        raise HTTPException(404, "VirusTotal has never seen a file with this hash.")
+
+    sha256 = attrs.get("sha256", value)  # the report link always uses the SHA-256
+    return {
+        "hash": value,
+        "sha256": sha256,
+        "name": attrs.get("meaningful_name") or (attrs.get("names") or [None])[0],
+        "type": attrs.get("type_description"),
+        "size": attrs.get("size"),
+        "last_analysis_date": attrs.get("last_analysis_date"),  # seconds since 1970
+        **verdict_from(attrs, sha256),
+    }
+
 @app.post("/analyses")
 async def create_analysis(files: list[UploadFile] = File(...)):
     job_id = uuid.uuid4().hex

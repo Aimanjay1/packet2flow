@@ -2007,3 +2007,178 @@ JMemory: owner=nio.JMemoryPool$Block.class(size=32768/offset=2180)
 
 2026-12-26 02:34:05 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Read All packets on C:\Users\aiman\develop\packet2flow\backend\outputs\4abc482752544096a0d9423ea20c5de0\_input\004_rpl-dio-mc-nsa-optional-tlv-dissector-sample.pcap
 2026-12-26 02:34:05 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Read All packets on C:\Users\aiman\develop\packet2flow\backend\outputs\4abc482752544096a0d9423ea20c5de0\_input\005_tfp_capture.pcap
+2026-12-26 08:49:13 INFO  cic.cs.unb.ca.ifm.Cmd    You select: C:\Users\aiman\develop\packet2flow\backend\outputs\c6921e5cff6f48e4912db09c9a7491ee\_input
+2026-12-26 08:49:13 INFO  cic.cs.unb.ca.ifm.Cmd    Out folder: C:\Users\aiman\develop\packet2flow\backend\outputs\c6921e5cff6f48e4912db09c9a7491ee
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 11 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 10 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 12 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 12 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 16 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 15 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 14 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 36 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 35 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 41 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 41 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 41 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 40 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 41 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 41 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 44 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 45 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 45 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 45 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 45 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 45 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 44 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 43 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 42 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 41 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 40 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 47 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 47 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 60 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 61 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 62 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 62 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 61 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 62 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 62 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 61 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 60 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 59 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 58 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 58 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 58 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 57 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 59 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 62 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 61 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 60 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 59 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 62 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 61 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 60 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 59 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Invalid [0,56,56) range.
+JMemory: JMemory@1556d12a9e0class org.jnetpcap.protocol.network.Ip4: size=56 bytes
+JMemory: owner=nio.JMemoryPool$Block.class(size=32768/offset=10544)
+********************************************************************************
+0000:*5e 10 c0 34  cb 3a ee ea  7e a8 53 38  08 06 00 01    ^..4.:..~.S8....
+0010: 08 00 06 04  00 02 ee ea  7e a8 53 38  0a 00 00 01    ........~.S8....
+0020: 5e 10 c0 34  cb 3a 0a 00  00 93                       ^..4.:....      
+
+
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 64 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 64 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 63 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Invalid [0,56,56) range.
+JMemory: JMemory@1556d12b244class org.jnetpcap.protocol.network.Ip4: size=20 bytes
+JMemory: owner=nio.JMemoryPool$Block.class(size=32768/offset=12692)
+********************************************************************************
+0000:*5e 10 c0 34  cb 3a ee ea  7e a8 53 38  08 06 00 01    ^..4.:..~.S8....
+0010: 08 00 06 04  00 01 ee ea  7e a8 53 38  9a 3d 47 33    ........~.S8.=G3
+0020: 00 00 00 00  00 00 0a 00  00 93                       ..........      
+
+
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 64 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Invalid [0,56,56) range.
+JMemory: JMemory@1556d12b4b2class org.jnetpcap.protocol.network.Ip4: size=20 bytes
+JMemory: owner=nio.JMemoryPool$Block.class(size=32768/offset=13314)
+********************************************************************************
+0000:*5e 10 c0 34  cb 3a ee ea  7e a8 53 38  08 06 00 01    ^..4.:..~.S8....
+0010: 08 00 06 04  00 01 ee ea  7e a8 53 38  9a 3d 47 33    ........~.S8.=G3
+0020: 00 00 00 00  00 00 0a 00  00 93                       ..........      
+
+
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 64 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Invalid [0,56,56) range.
+JMemory: JMemory@1556d12b75cclass org.jnetpcap.protocol.network.Ip4: size=20 bytes
+JMemory: owner=nio.JMemoryPool$Block.class(size=32768/offset=13996)
+********************************************************************************
+0000:*5e 10 c0 34  cb 3a ee ea  7e a8 53 38  08 06 00 01    ^..4.:..~.S8....
+0010: 08 00 06 04  00 01 ee ea  7e a8 53 38  9a 3d 47 33    ........~.S8.=G3
+0020: 00 00 00 00  00 00 0a 00  00 93                       ..........      
+
+
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Invalid [0,56,56) range.
+JMemory: JMemory@1556d1300declass org.jnetpcap.protocol.network.Ip4: size=20 bytes
+JMemory: owner=nio.JMemoryPool$Block.class(size=32768/offset=30)
+********************************************************************************
+0000:*5e 10 c0 34  cb 3a ee ea  7e a8 53 38  08 06 00 01    ^..4.:..~.S8....
+0010: 08 00 06 04  00 01 ee ea  7e a8 53 38  9a 3d 47 33    ........~.S8.=G3
+0020: 00 00 00 00  00 00 0a 00  00 93                       ..........      
+
+
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Invalid [0,56,56) range.
+JMemory: JMemory@1556d130158class org.jnetpcap.protocol.network.Ip4: size=56 bytes
+JMemory: owner=nio.JMemoryPool$Block.class(size=32768/offset=152)
+********************************************************************************
+0000:*5e 10 c0 34  cb 3a ee ea  7e a8 53 38  08 06 00 01    ^..4.:..~.S8....
+0010: 08 00 06 04  00 01 ee ea  7e a8 53 38  9a 3d 47 33    ........~.S8.=G3
+0020: 00 00 00 00  00 00 0a 00  00 93                       ..........      
+
+
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Invalid [0,56,56) range.
+JMemory: JMemory@1556d130282class org.jnetpcap.protocol.network.Ip4: size=20 bytes
+JMemory: owner=nio.JMemoryPool$Block.class(size=32768/offset=450)
+********************************************************************************
+0000:*5e 10 c0 34  cb 3a ee ea  7e a8 53 38  08 06 00 01    ^..4.:..~.S8....
+0010: 08 00 06 04  00 01 ee ea  7e a8 53 38  9a 3d 47 33    ........~.S8.=G3
+0020: 00 00 00 00  00 00 0a 00  00 93                       ..........      
+
+
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 68 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 68 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.FlowGenerator    FlagFIN current has 68 flow
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Invalid [0,56,56) range.
+JMemory: JMemory@1556d1305f2class org.jnetpcap.protocol.network.Ip4: size=20 bytes
+JMemory: owner=nio.JMemoryPool$Block.class(size=32768/offset=1330)
+********************************************************************************
+0000:*5e 10 c0 34  cb 3a ee ea  7e a8 53 38  08 06 00 01    ^..4.:..~.S8....
+0010: 08 00 06 04  00 01 ee ea  7e a8 53 38  9a 3d 47 33    ........~.S8.=G3
+0020: 00 00 00 00  00 00 0a 00  00 93                       ..........      
+
+
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Invalid [0,56,56) range.
+JMemory: JMemory@1556d13072eclass org.jnetpcap.protocol.network.Ip4: size=56 bytes
+JMemory: owner=nio.JMemoryPool$Block.class(size=32768/offset=1646)
+********************************************************************************
+0000:*5e 10 c0 34  cb 3a ee ea  7e a8 53 38  08 06 00 01    ^..4.:..~.S8....
+0010: 08 00 06 04  00 01 ee ea  7e a8 53 38  9a 3d 47 33    ........~.S8.=G3
+0020: 00 00 00 00  00 00 0a 00  00 93                       ..........      
+
+
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Invalid [0,56,56) range.
+JMemory: JMemory@1556d130810class org.jnetpcap.protocol.network.Ip4: size=20 bytes
+JMemory: owner=nio.JMemoryPool$Block.class(size=32768/offset=1872)
+********************************************************************************
+0000:*5e 10 c0 34  cb 3a ee ea  7e a8 53 38  08 06 00 01    ^..4.:..~.S8....
+0010: 08 00 06 04  00 01 ee ea  7e a8 53 38  9a 3d 47 33    ........~.S8.=G3
+0020: 00 00 00 00  00 00 0a 00  00 93                       ..........      
+
+
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Invalid [0,56,56) range.
+JMemory: JMemory@1556d130944class org.jnetpcap.protocol.network.Ip4: size=56 bytes
+JMemory: owner=nio.JMemoryPool$Block.class(size=32768/offset=2180)
+********************************************************************************
+0000:*5e 10 c0 34  cb 3a ee ea  7e a8 53 38  08 06 00 01    ^..4.:..~.S8....
+0010: 08 00 06 04  00 01 ee ea  7e a8 53 38  9a 3d 47 33    ........~.S8.=G3
+0020: 00 00 00 00  00 00 0a 00  00 93                       ..........      
+
+
+2026-12-26 08:49:14 DEBUG cic.cs.unb.ca.jnetpcap.PacketReader    Read All packets on C:\Users\aiman\develop\packet2flow\backend\outputs\c6921e5cff6f48e4912db09c9a7491ee\_input\000_2021-09-14-agenttesla.pcap
